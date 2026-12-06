@@ -37,7 +37,6 @@ v2 turns one-off queries into models that can be rebuilt, tested and documented.
 - [Repository Structure](#repository-structure)
 - [How to Reproduce](#how-to-reproduce)
 - [Limitations & Next Steps](#limitations--next-steps)
-- [Author](#author)
 
 ---
 
