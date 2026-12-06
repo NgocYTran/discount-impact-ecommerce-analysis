@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: mart_category_discount_sales
+    description: >
+      One row per product category and discount status. Compares order count,
+      units per order and average order value before and after discount.
+      Grain is checked by tests/assert_mart_category_discount_grain.sql.
+    columns:
+      - name: product_category
+        description: Product category.
+        data_tests:
+          - not_null
+
+      - name: discount_status
+        description: discounted (discount_amount > 0), full_price (= 0) or unknown (discount missing).
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['discounted', 'full_price', 'unknown']
+
+      - name: order_count
+        description: Number of orders in the group.
+
+      - name: avg_units_per_order
+        description: Average quantity per order.
+
+      - name: avg_order_value_before_discount
+        description: Average of unit_price * quantity, in TRY.
+        
+      - name: avg_order_value_after_discount
+        description: Average amount paid after discount, in TRY.

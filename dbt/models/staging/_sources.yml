@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: ecommerce
+    description: Raw Kaggle e-commerce orders loaded into SQL Server as text columns. All type casting happens in staging.
+    database: EcommerceDB
+    schema: raw_data
+    tables:
+      - name: ecommerce_sales
+        description: One row per order, as delivered by the source file.
+        columns:
+          - name: Order_ID
+            data_tests:
+              - not_null
+              - unique

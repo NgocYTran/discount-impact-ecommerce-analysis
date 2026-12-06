@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_customer_sales
+    description: One row per customer, with order count and total revenue after discount.
+    columns:
+      - name: customer_id
+        description: Primary key. One row per customer.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_orders
+        description: Number of orders the customer placed.
+        data_tests:
+          - not_null
+          
+      - name: customer_rev
+        description: Sum of order_amount_after_discount for the customer, in TRY.

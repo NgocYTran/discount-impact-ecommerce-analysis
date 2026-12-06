@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_ecommerce_sales
+    description: >
+      Cleaned orders. One row per order. Renames columns to snake_case, trims text,
+      turns blank strings into NULL and casts numbers with TRY_CONVERT so bad values
+      become NULL instead of failing the load.
+    columns:
+      - name: order_id
+        description: Primary key of the order.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Customer who placed the order.
+        data_tests:
+          - not_null
+
+      - name: product_category
+        description: Product category of the order.
+        data_tests:
+          - not_null
+
+      - name: quantity
+        description: Units in the order.
+
+      - name: unit_price
+        description: Price per unit before discount, in TRY.
+
+      - name: discount_amount
+        description: Discount applied to the order, in TRY. 0 means full price.
+
+      - name: order_amount_after_discount
+        description: Amount paid after discount, in TRY (source column Total_Amount).
+        
+      - name: is_returning_customer
+        description: Whether the customer had ordered before.
