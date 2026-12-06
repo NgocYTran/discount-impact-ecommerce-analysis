@@ -1,4 +1,0 @@
-name: ecommerce
-config-version: 2
-profile: ecommerce
-model-paths: ["models"]
